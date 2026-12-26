@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Counterexamples to Greenfield and Greenfield's Conjecture 1 on prime-sum pairings},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={The combinatorial Bertrand property; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Counterexamples to Greenfield and Greenfield's\\
+Conjecture 1 on prime-sum pairings}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We refute the sufficiency assertion in Greenfield and Greenfield's
+Conjecture~1 (\emph{Journal of Integer Sequences} \textbf{1} (1998),
+Article 98.1.2, ``Conjectures'') by counting indices modulo a prime.
+For $f(n)=n^2+2$, the polynomial $f(x)+f(y)$ is irreducible and has
+content one, yet no positive even prefix of the sequence admits a pairing
+with all sums prime. For every odd prime $p$ we give a polynomial
+satisfying the same algebraic conditions for which at most a fraction
+$2/p$ of any prefix can be paired. We also prove necessity for
+nonconstant polynomials and identify the constant exception.
+\end{abstract}
+
+\section{The conjecture}
+
+Greenfield and Greenfield \cite[Theorem~1]{gg} pair the first $2k$ positive
+integers by choosing a prime sum for a final block and applying induction
+to the remaining prefix. For all sufficiently large $k$, She
+\cite[Theorem~1.1, p.~2]{she} proves that these integers can even be
+arranged on a circle with every adjacent sum prime. For polynomial
+values there can be too few
+partners even when the proposed algebraic conditions hold. The
+shifted squares $n^2+2$ already give a counterexample.
+
+A sequence has the \emph{combinatorial Bertrand property eventually}
+if there is an integer $K\ge 0$ such that for every integer $k>K$
+the first $2k$ terms can be partitioned into $k$ pairs, each with prime
+sum \cite[Definition~2]{gg}. We pair positions, so equal values at
+distinct positions count separately. The authors state the following
+in \cite[``Conjectures'', Conjecture~1]{gg}.
+\begin{quote}
+``Suppose $f$ is a polynomial with integer coefficients which is positive
+for positive $k$. Then $f$ has property CB eventually if and only if
+$f(k)+f(j)$ is an irreducible polynomial in two variables and
+$f(k)+f(j)$ has content 1.''
+\end{quote}
+Content means the nonnegative gcd of the coefficients. We take
+irreducibility in $\mathbb Z[x,y]$.
+
+\begin{theorem}\label{family}
+Let $p$ be an odd prime and set $f_p(t)=t^{p-1}+p-1$.
+Then $f_p$ is positive on the positive integers, and $f_p(x)+f_p(y)$
+has content one and is irreducible even over $\mathbb C$.
+For each integer $N\ge1$, at most $\lfloor N/p\rfloor$ disjoint
+pairs from $f_p(1),\ldots,f_p(N)$ can have prime sums.
+\end{theorem}
+
+\begin{proof}
+For $p=3$, each index $n$ prime to $3$ has $n^2\equiv1\pmod3$,
+so $3$ divides $n^2+2$. In general Fermat's little theorem gives
+\[
+ f_p(n)\equiv
+ \begin{cases}
+  0 & \text{if }p\nmid n,\\
+ -1 & \text{if }p\mid n
+ \end{cases}
+ \pmod p .
+\]
+Every term is at least $p$. Two indices prime to $p$ therefore give a
+composite sum. Each prime-sum pair uses a different multiple of $p$,
+of which there are $\lfloor N/p\rfloor$.
+
+Write $d=p-1$. The polynomial $x^d+y^d+2d$ is monic in $x$, hence
+has content one. Choose a complex root $\alpha$ of $y^d+2d$.
+It is simple since $\alpha\ne0$ and $d\alpha^{d-1}\ne0$.
+In $\mathbb C[y][x]$ a nontrivial factorization would have two
+monic factors of positive $x$-degree after rescaling. At $y=\alpha$
+their product becomes $x^d$, so each specializes to a positive
+power of $x$. Both constant coefficients in $x$ would then be divisible
+by $y-\alpha$, contradicting the simplicity of the root of their product.
+\end{proof}
+
+\begin{corollary}
+For every real $\varepsilon>0$ there is a nonconstant $f\in\mathbb Z[t]$
+positive on the positive integers, with $f(x)+f(y)$ irreducible in
+$\mathbb Z[x,y]$ of content one, such that every collection of disjoint
+prime-sum pairs in the first $N$ terms of $(f(n))_{n\ge1}$ covers
+fewer than $\varepsilon N$ positions for every integer $N\ge1$.
+\end{corollary}
+\begin{proof}
+Take an odd prime $p>2/\varepsilon$ and $f=f_p$ in Theorem~\ref{family}.
+Content one excludes a nonunit integer factor. The pairs cover at most
+$2\lfloor N/p\rfloor\le 2N/p<\varepsilon N$ positions.
+\end{proof}
+
+In particular, for $N=2k$ and $p=3$ there are at most
+$\lfloor 2k/3\rfloor<k$ pairs whenever $k\ge1$. This refutes
+sufficiency in Conjecture~1.
+
+\section{Individual partners and disjoint pairs}
+
+For a fixed position one can avoid any finite list of prime divisors
+of the sum. The obstruction arises when the partners must be distinct.
+
+\begin{proposition}
+Let $p$ be an odd prime and $f_p(t)=t^{p-1}+p-1$.
+For each positive integer $i$ and finite set $S$ of primes, infinitely
+many integers $j>i$ satisfy $q\nmid f_p(i)+f_p(j)$ for every $q\in S$.
+\end{proposition}
+\begin{proof}
+For each $q\in S$ the two values $f_p(0)$ and $f_p(1)$ differ by one.
+Choose a residue $j_q\in\{0,1\}$ for which $f_p(j_q)$ differs from
+$-f_p(i)$ modulo $q$. The Chinese remainder theorem gives an
+arithmetic progression of solutions to all $j\equiv j_q\pmod q$.
+For $S=\varnothing$ every $j>i$ works.
+\end{proof}
+
+The corresponding test for a whole block has an exact criterion.
+
+\begin{proposition}\label{blocks}
+Let $f\in\mathbb Z[t]$, let $S$ be a finite set of primes, and put
+$M=\prod_{q\in S}q$. For $q\in S$ let $z_q$ be the number of
+residues $a$ modulo $q$ with $f(a)\equiv0\pmod q$.
+The positions $1,\ldots,2M$ can be partitioned into pairs $\{i,j\}$
+with $\gcd(f(i)+f(j),M)=1$ exactly when
+\[
+ 2z_q\le q\quad(q\in S,\ q\text{ odd}),\qquad
+ z_2=1\quad\text{if }2\in S .
+\]
+\end{proposition}
+\begin{proof}
+Each residue modulo $q$ occurs $2M/q$ times. The positions where
+$q\mid f(i)$ must be paired with distinct positions where $q\nmid f(j)$,
+so at most half the values can vanish modulo $q$. For $q=2$ the two
+parities must occur equally often.
+
+Conversely, for each $q$ match each zero residue of $f$ with a
+different residue where $f$ is nonzero. Make a permutation $\sigma_q$
+by exchanging the matched residues and fixing all remaining ones.
+For every residue $a$ we have
+$f(a)+f(\sigma_q(a))\not\equiv0\pmod q$.
+Indeed, a fixed point contributes twice a nonzero value, and for
+$q=2$ there are no fixed points. By the Chinese remainder theorem
+these permutations define a permutation modulo $M$. Pair each
+$i\in\{1,\ldots,M\}$ with the unique representative of its image in
+$\{M+1,\ldots,2M\}$. This also works for $M=1$.
+\end{proof}
+
+For $f_p$ from Theorem~\ref{family} the count at $p$ is $p-1$.
+Thus the obstruction already appears for $S=\{p\}$.
+In general, coprimality to a fixed $M$ does not guarantee primality.
+
+\newpage
+\section{The necessity assertion}
+
+Greenfield and Greenfield assert necessity immediately after
+Conjecture~1 \cite{gg}. The precise statement depends on whether constants
+are allowed. For $f(n)=c$ with $c$ a positive integer, every pair sums to
+$2c$, prime exactly when $c=1$. In that case every even prefix works,
+although $f(x)+f(y)=2$ has content two.
+
+\begin{proposition}\label{prop:necessary}
+Let $f\in\mathbb Z[t]$ be nonconstant and positive on the positive integers.
+Suppose that for arbitrarily large positive integers $k$ the terms
+$f(1),\ldots,f(2k)$ can be partitioned into pairs with prime sums.
+Then $f(x)+f(y)$ has content one and is irreducible in $\mathbb Z[x,y]$.
+\end{proposition}
+
+\begin{proof}
+Write $F(x,y)=f(x)+f(y)$, let $d=\deg f$, and let $a$ be the leading
+coefficient of $f$. Positivity gives $a>0$. For all sufficiently large
+integers $N$, uniformly for integers $1\le j\le N$,
+\[
+ F(N,j)\ \ge\ f(N)\ \ge\ \tfrac12 aN^d .
+\]
+The second inequality follows from $f(N)/N^d\to a$.
+
+Suppose $F=AB$ with nonunits $A,B\in\mathbb Z[x,y]$. A constant factor
+has absolute value at least two, and its cofactor has absolute value
+tending uniformly to infinity by the displayed bound. Otherwise let
+$r,s$ be the respective total degrees, both positive. The leading
+homogeneous parts have nonzero product, so $r+s=d$. With $C_A,C_B$
+the sums of the absolute values of the respective coefficients, we have
+$|A(N,j)|\le C_A N^r$ and $|B(N,j)|\le C_B N^s$.
+Dividing the lower bound on $F$ by each upper bound gives
+\[
+ |A(N,j)|\ge \frac{a}{2C_B}N^r,\qquad
+ |B(N,j)|\ge \frac{a}{2C_A}N^s.
+\]
+In either case both factors have absolute value greater than one
+for all sufficiently large $N$ and every $1\le j\le N$. Taking $N=2k$,
+we see that the last term has no partner, a contradiction.
+This proves irreducibility and excludes any common coefficient divisor
+greater than one, since such a divisor would be a constant factor.
+\end{proof}
+
+\paragraph{Formal scope.}
+In the Lean file
+\href{https://github.com/the-omega-institute/trureturing/blob/ee4601fbbbdee9b9942514460e812a4bc5b6a07b/D5/S0/Certificates/Polynomials/GreenfieldCBRefutation.lean}{\texttt{GreenfieldCBRefutation.lean}},
+\texttt{result} proves the negation of the conjectured equivalence over
+$\mathbb Z$ using $n^2+2$. Its proof establishes irreducibility, content
+one and failure of every positive even prefix
+(\texttt{counterexample\_no\_prefix}). The family for general $p$,
+complex irreducibility, the partial-pairing bound, Corollary~2,
+Propositions~3--\ref{prop:necessary} and the constant case have written proofs above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{gg} Lawrence E. Greenfield and Stephen J. Greenfield,
+\emph{Some Problems of Combinatorial Number Theory Related to Bertrand's Postulate},
+Journal of Integer Sequences \textbf{1} (1998), Article 98.1.2.
+\url{https://cs.uwaterloo.ca/journals/JIS/green.html}.
+\bibitem{she} Yue-Feng She,
+\emph{Hamiltonicity in graphs defined by primes and primitive elements},
+arXiv:2609.19114v1 (2026). \url{https://arxiv.org/abs/2609.19114v1}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

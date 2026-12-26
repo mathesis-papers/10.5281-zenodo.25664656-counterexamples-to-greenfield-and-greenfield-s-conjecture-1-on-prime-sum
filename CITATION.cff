@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Counterexamples to Greenfield and Greenfield's Conjecture 1 on prime-sum pairings"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-26"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/greenfield-greenfield-conjecture-one-refutation?version=1"
+license: "CC-BY-4.0"
