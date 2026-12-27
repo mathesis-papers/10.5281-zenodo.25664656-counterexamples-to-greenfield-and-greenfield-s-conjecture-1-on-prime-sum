@@ -5,13 +5,15 @@
 We refute the sufficiency assertion in Greenfield and Greenfield's Conjecture 1 (Journal of Integer Sequences 1 (1998), Article 98.1.2, “Conjectures”) by counting indices modulo a prime. For f(n) = n² + 2, the polynomial f(x) + f(y) is irreducible and has content one, yet no positive even prefix of the sequence admits a pairing with all sums prime. For every odd prime p we give a polynomial satisfying the same algebraic conditions for which at most a fraction 2/p of any prefix can be paired. We also prove necessity for nonconstant polynomials and identify the constant exception.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25664657](https://doi.org/10.5281/zenodo.25664657)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25664656](https://doi.org/10.5281/zenodo.25664656)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [greenfield-greenfield-conjecture-one-refutation](https://mathesis-omega-research.apps.chrono-ai.fun/papers/greenfield-greenfield-conjecture-one-refutation?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Counterexamples to Greenfield and Greenfield's Conjecture 1 on prime-sum pairings. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/greenfield-greenfield-conjecture-one-refutation?version=1
+Haobo Ma, Wenlin Zhang (2026). Counterexamples to Greenfield and Greenfield's Conjecture 1 on prime-sum pairings. Mathesis, version 1. https://doi.org/10.5281/zenodo.25664657
 
 ## Statement progress
 
